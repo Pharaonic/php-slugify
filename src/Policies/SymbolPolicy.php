@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Slugify\Policies;
 
 use Pharaonic\Slugify\Exceptions\InvalidArgumentException;
-use Pharaonic\Slugify\Support\Locale;
+use Pharaonic\Slugify\Localization\Locale;
 use voku\helper\ASCII;
 
 /**
@@ -26,9 +28,7 @@ final class SymbolPolicy
     /**
      * @param array<string, string> $map
      */
-    private function __construct(private readonly SymbolMode $mode, private readonly array $map = [])
-    {
-    }
+    private function __construct(private readonly SymbolMode $mode, private readonly array $map = []) {}
 
     public static function remove(): self
     {
