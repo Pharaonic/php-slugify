@@ -3,7 +3,7 @@
 namespace Pharaonic\Slugify\Policies;
 
 use Pharaonic\Slugify\Exceptions\InvalidArgumentException;
-use Pharaonic\Slugify\Support\Locale;
+use Pharaonic\Slugify\Localization\Locale;
 use voku\helper\ASCII;
 
 /**

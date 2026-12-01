@@ -3,7 +3,7 @@
 namespace Pharaonic\Slugify\Transliteration;
 
 use Pharaonic\Slugify\Contracts\Transliterator;
-use Pharaonic\Slugify\Support\Locale;
+use Pharaonic\Slugify\Localization\Locale;
 
 /**
  * Applies Pharaonic's small, curated locale overrides ("Resources/locales")
