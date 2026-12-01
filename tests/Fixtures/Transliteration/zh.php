@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Chinese. Generic gives toneless pinyin, one word per character.
  * Pharaonic override: no.

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Serbian, Cyrillic and Latin. Generic: "Ш" => "sh", "Ђ" => "dj" but "Đ" => "d".
  * portable-ascii's own "sr" map is correct for both scripts once the locale
