@@ -13,9 +13,10 @@
   - [Extending](#extending)
 - API Reference
   - [Methods & Options](#api-reference)
-  - [Upgrading from 2.x](#upgrading)
 - Examples
   - [Use Cases](#examples)
   - [Troubleshooting](#troubleshooting)
 - Community
   - [Contributors](#contributors)
+- Upgrades
+  - [Upgrade Guide](#upgrade-guide)

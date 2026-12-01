@@ -10,16 +10,22 @@ Fast, framework-agnostic slug generation for PHP. Turn any string into a URL-fri
 
 :::features
 ### Unicode First {icon="translate"}
-`مرحبا بالعالم` → `مرحبا-بالعالم`, `Привет мир` → `привет-мир`.
+Arabic, Cyrillic, Chinese and every other script stay as they are: "Привет мир" becomes привет-мир.
 
 ### ASCII on Demand {icon="globe"}
-`Crème brûlée` → `creme-brulee`. Add a locale such as `de` or `uk` for language-specific results.
+Transliterate to plain ASCII when you need it: "Crème brûlée" becomes creme-brulee.
+
+### Locale Aware {icon="book"}
+Add a locale such as de, tr or uk for language-specific lowercasing and transliteration.
 
 ### Explicit Policies {icon="shield-check"}
-Symbols, emoji and Unicode numbers are handled on purpose, not by accident: `الإصدار ١٢` → `الإصدار-12`.
+Symbols, emoji and Unicode numbers are each handled on purpose, never by accident.
 
 ### Replacement Rules {icon="pencil"}
-Package-wide or per slug, with no state leaking between calls.
+Package-wide or per slug, applied in one pass with the longest match first.
+
+### Inspectable Pipeline {icon="search"}
+Every slug runs the same fixed steps, and explain() shows the text after each one.
 :::
 
 :::info Quick Tip
