@@ -1,22 +1,38 @@
-## Upgrading from 8.0
+## Upgrade Guide
 
-{release.label} targets PHP 8.1. The public API and slug output are the same as in 8.0, so no code changes are needed: require PHP `>=8.1 <8.2`, or stay on `8.0.x` while you run PHP 8.0.
+Slugify has one release line per PHP version, and every line has the same classes, methods and output. This page covers the `{release.label}` line, for PHP 8.1.
 
-## Upgrading from 2.x
+### Patch Releases
+
+Patch releases never break your code. Update with:
+
+```bash no-line-numbers
+composer update pharaonic/php-slugify
+```
+
+Slug output changes only to fix a bug, and every such change is listed in the changelog. Slugs you've already stored are never affected; only newly generated slugs can differ.
+
+### Moving To Another PHP Version
+
+No code changes are needed. Composer picks the line that matches your PHP version, so after upgrading PHP run `composer update pharaonic/php-slugify`.
+
+The constraint that `composer require` writes (for example `^8.1`) already allows the newer lines. If you pinned a line with a tilde constraint such as `~8.1.0`, widen it first, or Composer stays on `8.1.x` and cannot install on the new PHP version.
+
+### Upgrading from 2.x
 
 The 2.x API keeps working, but some slugs come out differently. Slugs you've already stored are not affected; only newly generated slugs can change.
 
-### API Mapping
+#### API Mapping
 
 | 2.x | {release.label} | Status |
 | --- | --- | --- |
 | `slug($value, $sep, $ascii, $lang)` | unchanged | Supported |
 | `Slugify::get(...)` | `Slugify::make(...)` | Supported alias |
 | `Slugify::rule($key, $value)` | `Slugify::addRule($search, $replace)` | Supported alias |
-| `use Pharaonic\Slugify\Facades\Slugify;` | `use Pharaonic\Slugify\Slugify;` | Deprecated, still works |
+| `use Pharaonic\Slugify\Facades\Slugify;` | `use Pharaonic\Slugify\Slugify;` | Supported alias |
 | `Services\SlugifyService`, `Facades\Facade` | none | Removed (internal) |
 
-### Output Changes
+#### Output Changes
 
 **Unicode mode keeps every script.** 2.x romanized some scripts and kept others:
 
@@ -38,3 +54,7 @@ To get Latin output, use ASCII mode: `Slugify::make($title, '-', true, 'de')`.
 :::info Laravel Sluggable
 `pharaonic/laravel-sluggable` calls `slug($value, $separator, $ascii_only, $ascii_lang)`, and that signature is unchanged. If your app relied on the 2.x romanization, set `ascii_only` to `true` in its config.
 :::
+
+### Changelog
+
+Every release is listed in the [changelog](https://github.com/Pharaonic/php-slugify/blob/8.1.x/CHANGELOG.md) and on the [GitHub releases](https://github.com/Pharaonic/php-slugify/releases) page.
