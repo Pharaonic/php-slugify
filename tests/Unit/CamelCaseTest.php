@@ -2,7 +2,7 @@
 
 namespace Pharaonic\Slugify\Tests\Unit;
 
-use Pharaonic\Slugify\Support\CamelCase;
+use Pharaonic\Slugify\Normalization\CamelCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Pharaonic\Slugify\Support;
+namespace Pharaonic\Slugify\Localization;
 
 /**
  * Resolves locale codes and lazily loads the curated per-locale overrides
