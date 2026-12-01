@@ -27,10 +27,7 @@ final class InvalidArgumentException extends \InvalidArgumentException
         return new self(sprintf('A slug rule search string of %d bytes is too large to compile.', $bytes));
     }
 
-    /**
-     * @param mixed $value
-     */
-    public static function unsupportedValue($value): self
+    public static function unsupportedValue(mixed $value): self
     {
         return new self(sprintf('Cannot generate a slug from a value of type [%s].', get_debug_type($value)));
     }

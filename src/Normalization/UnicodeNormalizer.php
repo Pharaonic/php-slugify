@@ -62,18 +62,37 @@ final class UnicodeNormalizer
         $value = (string) preg_replace(self::BOUNDARIES, ' ', $value);
 
         if (preg_match(self::MAY_CHANGE_UNDER_NFC, $value) === 1) {
-            $value = (string) Normalizer::normalize($value);
+            $value = self::form($value, Normalizer::FORM_C);
         }
 
         $value = (string) preg_replace_callback(
             self::COMPATIBILITY_FORMS,
             static function (array $match): string {
-                return (string) Normalizer::normalize($match[0], Normalizer::FORM_KC);
+                return self::form($match[0], Normalizer::FORM_KC);
             },
             $value
         );
 
-        return strtr($value, self::$common ??= require __DIR__ . '/../Resources/common.php');
+        if (self::$common === null) {
+            /** @var array<string, string> $common */
+            $common = require __DIR__ . '/../Resources/common.php';
+            self::$common = $common;
+        }
+
+        return strtr($value, self::$common);
+    }
+
+    /**
+     * The given Unicode normalization form of a valid UTF-8 string.
+     *
+     * The value is returned unchanged if normalization fails, which only happens
+     * for invalid UTF-8.
+     */
+    public static function form(string $value, int $form): string
+    {
+        $normalized = Normalizer::normalize($value, $form);
+
+        return is_string($normalized) ? $normalized : $value;
     }
 
     private static function replaceInvalidBytes(string $value): string

@@ -74,7 +74,7 @@ final class RuleSet implements Countable
      *
      * @param self|array<array-key, string> $rules
      */
-    public function merge($rules): self
+    public function merge(self|array $rules): self
     {
         $clone = clone $this;
 
