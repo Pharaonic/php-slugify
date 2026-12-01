@@ -2,7 +2,7 @@
 
 namespace Pharaonic\Slugify\Normalization;
 
-use Pharaonic\Slugify\Support\Locale;
+use Pharaonic\Slugify\Localization\Locale;
 
 /**
  * Locale-aware lowercasing.
