@@ -1,5 +1,9 @@
 # Upgrade Guide
 
+## Patch releases on 8.4.x
+
+Patch releases change slug output only to fix a bug, and `CHANGELOG.md` lists every such change. No patch release on `8.4.x` needs upgrade steps.
+
 ## Between 8.x release lines
 
 Each `8.N.x` line targets exactly one PHP version: `8.0.x` runs on PHP 8.0, `8.1.x` on PHP 8.1, and so on. Moving from one 8.x line to another never changes the public API or slug output, so no code changes are needed.
@@ -31,7 +35,7 @@ Version 8.0 rebuilds the package for PHP 8.0. The public 2.x API still works, bu
 | `Slugify::get($value, $sep, $ascii, $lang)` | `Slugify::make($value, $sep, $ascii, $lang)` | Supported alias, no warning        |
 | `Slugify::rule($search, $replace)`       | `Slugify::addRule($search, $replace)`   | Supported alias, no warning             |
 | several `Slugify::rule()` calls          | `Slugify::addRules([...])`              | New                                     |
-| `use Pharaonic\Slugify\Facades\Slugify;` | `use Pharaonic\Slugify\Slugify;`        | Deprecated (works, no runtime warning)  |
+| `use Pharaonic\Slugify\Facades\Slugify;` | `use Pharaonic\Slugify\Slugify;`        | Supported alias, no warning             |
 | `Pharaonic\Slugify\Services\SlugifyService` | `Slugify` / `Slugger`                | Removed (internal)                      |
 | `Pharaonic\Slugify\Facades\Facade`       | none                                    | Removed (internal)                      |
 
@@ -87,7 +91,7 @@ Slugify::addRules(['ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'ß' => 'ss']);
 
 - Rules are applied in one pass, longest match first. A replacement is not re-processed by later rules. Adding `a → b` and `b → c` turns `ab` into `bc` (2.x: `cc`).
 - Replacements are lowercased with the rest of the slug.
-- The default rule set is now only `@` → `at` plus Arabic diacritic and tatweel removal. Remove `@` with `Slugify::removeRule('@')`.
+- The default rule set is now only `@` → `at`; Arabic diacritics and tatweel are removed by Unicode normalization. Remove `@` with `Slugify::removeRule('@')`.
 
 #### 5. Other fixes
 
@@ -97,4 +101,4 @@ Slugify::addRules(['ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'ß' => 'ss']);
 
 ### pharaonic/laravel-sluggable
 
-`laravel-sluggable` only calls `slug($value, $separator, $ascii_only, $ascii_lang)`, and that signature is unchanged in 8.0. It currently requires `pharaonic/php-slugify:^2.0`, so it will not pick up 8.0 until its constraint is widened. When widening it, call out the Unicode-mode output change above in its release notes. Projects that relied on 2.x romanization in Unicode mode should set `ascii_only` to `true`.
+`laravel-sluggable` only calls `slug($value, $separator, $ascii_only, $ascii_lang)`, and that signature is unchanged in 8.0. Its current releases require the 8.x lines of this package. Projects that relied on 2.x romanization in Unicode mode should set `ascii_only` to `true`.
