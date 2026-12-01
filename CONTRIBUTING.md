@@ -32,7 +32,7 @@ git remote add upstream https://github.com/Pharaonic/php-slugify.git
 
 ## Choose the target branch
 
-Check out the branch that matches the PHP version you are targeting:
+Check out the branch that matches the PHP version you are targeting. For a bug fix, use the oldest line that has the bug:
 
 ```bash
 git checkout 8.1.x
@@ -67,14 +67,14 @@ docs/
 ## Run checks
 
 ```bash
-composer test      # PHPUnit
-composer analyse   # PHPStan (level 9)
-composer lint      # PHP_CodeSniffer (PSR-12); `composer format` fixes most issues
-composer check     # all of the above
-composer validate --strict
+composer test           # Pest
+composer analyse        # PHPStan (level max)
+composer format         # Pint; `composer format:check` only reports
+composer security       # Composer audit
+composer check          # validate, format check, analyse, test and audit
 ```
 
-All checks must pass. CI also runs the tests with the lowest allowed dependency versions and without `ext-intl`.
+`composer check` must pass. CI also runs the tests on Windows, with the lowest allowed dependency versions, and without `ext-intl`.
 
 ## Push and open a pull request
 
@@ -82,7 +82,7 @@ All checks must pass. CI also runs the tests with the lowest allowed dependency 
 git push origin fix/acronym-splitting
 ```
 
-Open the pull request against the version branch you started from, and fill in the pull request template. Do not submit the same change to multiple version branches unless asked to.
+Open the pull request against the version branch you started from, and fill in the pull request template. Maintainers port fixes to the other lines, so do not submit the same change to several version branches unless asked to.
 
 ## Code of Conduct
 
