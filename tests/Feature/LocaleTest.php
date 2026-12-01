@@ -27,7 +27,7 @@ final class LocaleTest extends TestCase
         $this->assertSame('de', Slugify::of('x')->ascii('de')->options()->language);
         $this->assertSame(
             Slugify::of('Äpfel')->locale('de')->ascii()->toString(),
-            Slugify::of('Äpfel')->ascii('de')->toString()
+            Slugify::of('Äpfel')->ascii('de')->toString(),
         );
     }
 
