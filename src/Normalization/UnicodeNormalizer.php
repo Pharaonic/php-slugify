@@ -69,8 +69,8 @@ final class UnicodeNormalizer
 
         $value = (string) preg_replace_callback(
             self::COMPATIBILITY_FORMS,
-            static fn (array $match): string => self::form($match[0], Normalizer::FORM_KC),
-            $value
+            static fn(array $match): string => self::form($match[0], Normalizer::FORM_KC),
+            $value,
         );
 
         if (self::$common === null) {
@@ -99,8 +99,8 @@ final class UnicodeNormalizer
     {
         return (string) preg_replace_callback(
             self::VALID_UTF8,
-            static fn (array $match): string => ($match[1] ?? '') !== '' ? $match[1] : ' ',
-            $value
+            static fn(array $match): string => ($match[1] ?? '') !== '' ? $match[1] : ' ',
+            $value,
         );
     }
 }

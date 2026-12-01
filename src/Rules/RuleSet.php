@@ -196,7 +196,7 @@ final class RuleSet implements Countable
                 static function (array $match) use ($replace): string {
                     return $replace($match[0]);
                 },
-                $value
+                $value,
             );
 
             return $result ?? $value;
@@ -299,9 +299,9 @@ final class RuleSet implements Countable
         }
 
         $searches = array_map(strval(...), array_keys($this->rules));
-        usort($searches, static fn (string $a, string $b): int => strlen($b) <=> strlen($a));
+        usort($searches, static fn(string $a, string $b): int => strlen($b) <=> strlen($a));
 
-        $alternatives = array_map(static fn (string $search): string => preg_quote($search, '/'), $searches);
+        $alternatives = array_map(static fn(string $search): string => preg_quote($search, '/'), $searches);
 
         $flags = 'u' . ($caseInsensitive ? 'i' : '');
         $patterns = [];
@@ -346,7 +346,7 @@ final class RuleSet implements Countable
 
         return array_merge(
             self::patterns(array_slice($alternatives, 0, $half), $flags),
-            self::patterns(array_slice($alternatives, $half), $flags)
+            self::patterns(array_slice($alternatives, $half), $flags),
         );
     }
 

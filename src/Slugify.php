@@ -26,9 +26,7 @@ class Slugify
 
     private static ?Transliterator $transliterator = null;
 
-    final private function __construct()
-    {
-    }
+    final private function __construct() {}
 
     /**
      * Generate a slug.
@@ -42,7 +40,7 @@ class Slugify
         string $value,
         string $separator = '-',
         bool $ascii = false,
-        ?string $language = null
+        ?string $language = null,
     ): string {
         return self::of($value, new SlugOptions($separator, true, $ascii, $language))->toString();
     }
@@ -56,7 +54,7 @@ class Slugify
             $value,
             $options,
             self::rules(),
-            self::$transliterator ?? new LocaleAwareTransliterator()
+            self::$transliterator ?? new LocaleAwareTransliterator(),
         );
     }
 
@@ -69,7 +67,7 @@ class Slugify
         mixed $value,
         string $separator = '-',
         bool $ascii_only = false,
-        ?string $ascii_lang = 'en'
+        ?string $ascii_lang = 'en',
     ): string {
         return self::make(self::stringify($value), $separator, $ascii_only, $ascii_lang);
     }

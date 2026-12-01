@@ -58,7 +58,7 @@ final class LocaleAwareTransliterator implements Transliterator
                 return self::matchCase($replacement, $source, $inUpperCaseWord);
             },
             $value,
-            flags: PREG_UNMATCHED_AS_NULL
+            flags: PREG_UNMATCHED_AS_NULL,
         );
     }
 
@@ -70,9 +70,9 @@ final class LocaleAwareTransliterator implements Transliterator
     {
         $alternatives = static function (array $searches): string {
             $searches = array_map(strval(...), array_keys($searches));
-            usort($searches, static fn (string $a, string $b): int => strlen($b) <=> strlen($a));
+            usort($searches, static fn(string $a, string $b): int => strlen($b) <=> strlen($a));
 
-            return implode('|', array_map(static fn (string $search): string => preg_quote($search, '/'), $searches));
+            return implode('|', array_map(static fn(string $search): string => preg_quote($search, '/'), $searches));
         };
 
         // A word starts after anything but a letter, a mark or an apostrophe.

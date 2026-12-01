@@ -28,9 +28,7 @@ final class SymbolPolicy
     /**
      * @param array<string, string> $map
      */
-    private function __construct(private readonly SymbolMode $mode, private readonly array $map = [])
-    {
-    }
+    private function __construct(private readonly SymbolMode $mode, private readonly array $map = []) {}
 
     public static function remove(): self
     {

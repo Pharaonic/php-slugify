@@ -24,19 +24,19 @@ $kilobyte = str_repeat('The quick brown fox jumps over the lazy dog. ', 23);
 
 /** @var array<string, callable(): Slugger> $cases */
 $cases = [
-    'plain ascii' => static fn (): Slugger => Slugify::of('Hello World from Pharaonic'),
-    'unicode latin' => static fn (): Slugger => Slugify::of('Crème brûlée à la française'),
-    'arabic' => static fn (): Slugger => Slugify::of('مرحبا بالعالم الإصدار ١٢'),
-    'cyrillic' => static fn (): Slugger => Slugify::of('Привет мир, как дела'),
-    'chinese' => static fn (): Slugger => Slugify::of('你好世界，欢迎光临'),
-    'emoji-heavy' => static fn (): Slugger => Slugify::of('PHP 🚀 👨‍👩‍👧‍👦 🇪🇬 ❤️ 👍🏽 rocks 1️⃣'),
-    '1 KB' => static fn (): Slugger => Slugify::of($kilobyte),
-    '10 KB' => static fn (): Slugger => Slugify::of(str_repeat($kilobyte, 10)),
-    'ascii mode' => static fn (): Slugger => Slugify::of('Crème brûlée, Привет мир, 你好')->ascii(),
-    'locale override (uk)' => static fn (): Slugger => Slugify::of('Київ Запоріжжя Щастя')->locale('uk')->ascii(),
-    'locale (tr), unicode' => static fn (): Slugger => Slugify::of('IŞIK İstanbul')->locale('tr'),
-    'symbol words' => static fn (): Slugger => Slugify::of('R&D 50% €100')->symbols(SymbolPolicy::words()),
-    'emoji words' => static fn (): Slugger => Slugify::of('PHP 🚀 Rocks')->emoji(EmojiPolicy::custom(['🚀' => 'rocket'])),
+    'plain ascii' => static fn(): Slugger => Slugify::of('Hello World from Pharaonic'),
+    'unicode latin' => static fn(): Slugger => Slugify::of('Crème brûlée à la française'),
+    'arabic' => static fn(): Slugger => Slugify::of('مرحبا بالعالم الإصدار ١٢'),
+    'cyrillic' => static fn(): Slugger => Slugify::of('Привет мир, как дела'),
+    'chinese' => static fn(): Slugger => Slugify::of('你好世界，欢迎光临'),
+    'emoji-heavy' => static fn(): Slugger => Slugify::of('PHP 🚀 👨‍👩‍👧‍👦 🇪🇬 ❤️ 👍🏽 rocks 1️⃣'),
+    '1 KB' => static fn(): Slugger => Slugify::of($kilobyte),
+    '10 KB' => static fn(): Slugger => Slugify::of(str_repeat($kilobyte, 10)),
+    'ascii mode' => static fn(): Slugger => Slugify::of('Crème brûlée, Привет мир, 你好')->ascii(),
+    'locale override (uk)' => static fn(): Slugger => Slugify::of('Київ Запоріжжя Щастя')->locale('uk')->ascii(),
+    'locale (tr), unicode' => static fn(): Slugger => Slugify::of('IŞIK İstanbul')->locale('tr'),
+    'symbol words' => static fn(): Slugger => Slugify::of('R&D 50% €100')->symbols(SymbolPolicy::words()),
+    'emoji words' => static fn(): Slugger => Slugify::of('PHP 🚀 Rocks')->emoji(EmojiPolicy::custom(['🚀' => 'rocket'])),
 ];
 
 if (isset($argv[1]) && $argv[1] === '--first-call') {
@@ -56,7 +56,7 @@ foreach ($cases as $name => $case) {
         '%s %s --first-call %s',
         escapeshellarg(PHP_BINARY),
         escapeshellarg(__FILE__),
-        escapeshellarg($name)
+        escapeshellarg($name),
     );
     [$firstCall, $files] = explode(' ', trim((string) shell_exec($command))) + ['?', '?'];
 
@@ -77,7 +77,7 @@ foreach ($cases as $name => $case) {
         number_format($iterations / $elapsed),
         $elapsed / $iterations * 1e6,
         is_numeric($firstCall) ? number_format((float) $firstCall) : $firstCall,
-        $files
+        $files,
     );
 }
 
@@ -86,5 +86,5 @@ printf(
     PHP_VERSION,
     extension_loaded('intl') ? 'on' : 'off (polyfill)',
     $iterations,
-    memory_get_peak_usage() / 1048576
+    memory_get_peak_usage() / 1048576,
 );

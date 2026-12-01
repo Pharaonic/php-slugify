@@ -66,7 +66,7 @@ final class PipelineTest extends TestCase
     {
         $this->assertSame('zhuk', Slugify::of('Жук')->locale('uk')->ascii()->toString());
         $this->assertSame('zuk', Slugify::of('Жук')->ascii()->transliterator(
-            new \Pharaonic\Slugify\Transliteration\PortableAsciiTransliterator()
+            new \Pharaonic\Slugify\Transliteration\PortableAsciiTransliterator(),
         )->ascii('uk')->toString());
     }
 

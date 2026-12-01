@@ -48,9 +48,7 @@ final class EmojiPolicy
     /**
      * @param array<string, string> $map
      */
-    private function __construct(private readonly array $map = [])
-    {
-    }
+    private function __construct(private readonly array $map = []) {}
 
     public static function remove(): self
     {
@@ -89,10 +87,10 @@ final class EmojiPolicy
 
         return (string) preg_replace_callback(
             self::EMOJI,
-            static fn (array $match): string => $map === []
+            static fn(array $match): string => $map === []
                 ? ' '
                 : $map[$match[0]] ?? $map[(string) preg_replace(self::VARIANTS, '', $match[0])] ?? ' ',
-            $value
+            $value,
         );
     }
 }
