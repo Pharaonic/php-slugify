@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Persian. Like Arabic, lossy by nature; generic result is deterministic.
  * The ZWNJ inside a word is removed, never a word boundary. Pharaonic override: no.

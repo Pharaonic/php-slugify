@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Ukrainian: the official national transliteration
  * (Resolution of the Cabinet of Ministers of Ukraine No. 55, 2010).

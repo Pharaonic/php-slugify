@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Greek. The generic tables were case-dependent ("Χ" => "X", "χ" => "kh");
  * lowercasing before transliteration fixed that for every script. With "el",

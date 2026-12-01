@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Rough throughput benchmark: composer benchmark [iterations]
  *
