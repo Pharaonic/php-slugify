@@ -1,6 +1,6 @@
 <?php
 
-namespace Pharaonic\Slugify\Support;
+namespace Pharaonic\Slugify\Normalization;
 
 /**
  * @internal
