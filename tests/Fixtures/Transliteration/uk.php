@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Ukrainian, official national transliteration (KMU Resolution No. 55, 2010).
  *

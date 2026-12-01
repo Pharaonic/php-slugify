@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Azerbaijani. Generic ASCII is correct ("ə" => "e"). Pharaonic override:
  * lowercasing only, as in Turkish ("IŞIQ" => "ışıq").

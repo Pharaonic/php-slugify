@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * voku/portable-ascii 1.x compatibility.
  *
