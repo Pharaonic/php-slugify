@@ -56,7 +56,7 @@ final class BackwardCompatibilityTest extends TestCase
 
     public function testLegacyMixedValues(): void
     {
-        $stringable = new class implements Stringable {
+        $stringable = new class () implements Stringable {
             public function __toString(): string
             {
                 return 'Hello World';

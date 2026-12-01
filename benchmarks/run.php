@@ -42,7 +42,7 @@ $cases = [
 if (isset($argv[1]) && $argv[1] === '--first-call') {
     $start = hrtime(true);
     $cases[$argv[2] ?? '']()->toString();
-    echo (hrtime(true) - $start) / 1e3, ' ', count(get_included_files()), "\n";
+    echo(hrtime(true) - $start) / 1e3, ' ', count(get_included_files()), "\n";
 
     exit;
 }
