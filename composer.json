@@ -26,16 +26,16 @@
     "security": "https://github.com/Pharaonic/php-slugify/security/policy"
   },
   "require": {
-    "php": ">=8.5 <8.6",
+    "php": ">=8.6 <8.7",
     "ext-mbstring": "*",
     "symfony/polyfill-intl-normalizer": "^1.26",
     "voku/portable-ascii": "^2.0.2"
   },
   "require-dev": {
-    "laravel/pint": "^1.20",
-    "pestphp/pest": "^4.0",
-    "phpstan/phpstan": "^2.1.33",
-    "phpunit/phpunit": "^12.5.8"
+    "laravel/pint": "^1.30.6",
+    "pestphp/pest": "^5.3.4",
+    "phpstan/phpstan": "^2.2.15",
+    "phpunit/phpunit": "^13.4.5"
   },
   "suggest": {
     "ext-intl": "Faster Unicode normalization than the bundled symfony/polyfill-intl-normalizer."
