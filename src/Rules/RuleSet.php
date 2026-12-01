@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Slugify\Rules;
 
 use Countable;
@@ -14,6 +16,11 @@ use Pharaonic\Slugify\Exceptions\InvalidArgumentException;
 final class RuleSet implements Countable
 {
     /**
+     * Source size of one compiled alternation, well below PCRE's compiled size limit.
+     */
+    private const MAX_PATTERN_BYTES = 16384;
+
+    /**
      * @var array<string, string>
      */
     private array $rules = [];
@@ -21,7 +28,7 @@ final class RuleSet implements Countable
     /**
      * Compiled patterns, keyed by case sensitivity ("i" / "s").
      *
-     * @var array<string, array{pattern: string, map: array<string, string>}>
+     * @var array<string, array{patterns: list<string>, map: array<string, string>}>
      */
     private array $compiled = [];
 
@@ -69,7 +76,7 @@ final class RuleSet implements Countable
      *
      * @param self|array<array-key, string> $rules
      */
-    public function merge($rules): self
+    public function merge(self|array $rules): self
     {
         $clone = clone $this;
 
@@ -177,18 +184,25 @@ final class RuleSet implements Countable
 
         $compiled = $this->compile($caseInsensitive);
         $map = $compiled['map'];
+        $replace = static function (string $match) use ($map, $caseInsensitive): string {
+            $key = $caseInsensitive ? mb_convert_case($match, MB_CASE_FOLD, 'UTF-8') : $match;
 
-        $result = preg_replace_callback(
-            $compiled['pattern'],
-            static function (array $match) use ($map, $caseInsensitive): string {
-                $key = $caseInsensitive ? mb_convert_case($match[0], MB_CASE_FOLD, 'UTF-8') : $match[0];
+            return $map[$key] ?? $match;
+        };
 
-                return $map[$key] ?? $match[0];
-            },
-            $value
-        );
+        if (count($compiled['patterns']) === 1) {
+            $result = preg_replace_callback(
+                $compiled['patterns'][0],
+                static function (array $match) use ($replace): string {
+                    return $replace($match[0]);
+                },
+                $value
+            );
 
-        return $result ?? $value;
+            return $result ?? $value;
+        }
+
+        return self::applyPatterns($compiled['patterns'], $value, $replace);
     }
 
     public function __clone()
@@ -196,6 +210,57 @@ final class RuleSet implements Countable
         $this->compiled = [];
         $this->partition = null;
         $this->transliterationSplit = null;
+    }
+
+    /**
+     * One pass over several patterns, as if they were a single alternation:
+     * the earliest match wins, then the longest, then the earlier pattern.
+     *
+     * @param list<string> $patterns
+     * @param callable(string): string $replace
+     */
+    private static function applyPatterns(array $patterns, string $value, callable $replace): string
+    {
+        $length = strlen($value);
+        $offset = 0;
+        $result = '';
+
+        /** @var array<int, array{int, string}|null> $next each pattern's next match at or after $offset */
+        $next = [];
+
+        while ($offset < $length) {
+            $best = null;
+
+            foreach ($patterns as $index => $pattern) {
+                if (!array_key_exists($index, $next) || ($next[$index] !== null && $next[$index][0] < $offset)) {
+                    $next[$index] = preg_match($pattern, $value, $match, PREG_OFFSET_CAPTURE, $offset) === 1
+                        ? [$match[0][1], $match[0][0]]
+                        : null;
+                }
+
+                $candidate = $next[$index];
+
+                if (
+                    $candidate !== null
+                    && (
+                        $best === null
+                        || $candidate[0] < $best[0]
+                        || ($candidate[0] === $best[0] && strlen($candidate[1]) > strlen($best[1]))
+                    )
+                ) {
+                    $best = $candidate;
+                }
+            }
+
+            if ($best === null) {
+                break;
+            }
+
+            $result .= substr($value, $offset, $best[0] - $offset) . $replace($best[1]);
+            $offset = $best[0] + strlen($best[1]);
+        }
+
+        return $result . substr($value, $offset);
     }
 
     private function set(string $search, string $replace): void
@@ -210,7 +275,13 @@ final class RuleSet implements Countable
     }
 
     /**
-     * @return array{pattern: string, map: array<string, string>}
+     * Compile the rules into as few patterns as PCRE accepts.
+     *
+     * One alternation holds every search string, longest first. A very large rule
+     * set exceeds PCRE's pattern size limit, so the alternation is split into
+     * several patterns, which apply() still runs as a single pass.
+     *
+     * @return array{patterns: list<string>, map: array<string, string>}
      */
     private function compile(bool $caseInsensitive): array
     {
@@ -236,9 +307,63 @@ final class RuleSet implements Countable
             return preg_quote($search, '/');
         }, $searches);
 
-        return $this->compiled[$mode] = [
-            'pattern' => '/' . implode('|', $alternatives) . '/u' . ($caseInsensitive ? 'i' : ''),
-            'map' => $map,
-        ];
+        $flags = 'u' . ($caseInsensitive ? 'i' : '');
+        $patterns = [];
+        $chunk = [];
+        $size = 0;
+
+        foreach ($alternatives as $alternative) {
+            if ($chunk !== [] && $size + strlen($alternative) + 1 > self::MAX_PATTERN_BYTES) {
+                array_push($patterns, ...self::patterns($chunk, $flags));
+                $chunk = [];
+                $size = 0;
+            }
+
+            $chunk[] = $alternative;
+            $size += strlen($alternative) + 1;
+        }
+
+        array_push($patterns, ...self::patterns($chunk, $flags));
+
+        return $this->compiled[$mode] = ['patterns' => $patterns, 'map' => $map];
+    }
+
+    /**
+     * Patterns for the given alternatives, halving the list until each one compiles.
+     *
+     * @param list<string> $alternatives
+     * @return list<string>
+     */
+    private static function patterns(array $alternatives, string $flags): array
+    {
+        $pattern = '/' . implode('|', $alternatives) . '/' . $flags;
+
+        if (self::compiles($pattern)) {
+            return [$pattern];
+        }
+
+        if (count($alternatives) === 1) {
+            throw InvalidArgumentException::ruleTooLarge(strlen($alternatives[0]));
+        }
+
+        $half = intdiv(count($alternatives), 2);
+
+        return array_merge(
+            self::patterns(array_slice($alternatives, 0, $half), $flags),
+            self::patterns(array_slice($alternatives, $half), $flags)
+        );
+    }
+
+    private static function compiles(string $pattern): bool
+    {
+        set_error_handler(static function (): bool {
+            return true;
+        });
+
+        try {
+            return preg_match($pattern, '') !== false;
+        } finally {
+            restore_error_handler();
+        }
     }
 }

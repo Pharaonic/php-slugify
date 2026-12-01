@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * The code point of "0" for every Unicode decimal digit set (General Category Nd).
  *

@@ -1,8 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Slugify;
 
 use Pharaonic\Slugify\Contracts\Transliterator;
+use Pharaonic\Slugify\Normalization\CamelCase;
 use Pharaonic\Slugify\Normalization\CaseNormalizer;
 use Pharaonic\Slugify\Normalization\NumberNormalizer;
 use Pharaonic\Slugify\Normalization\SeparatorNormalizer;
@@ -10,7 +13,6 @@ use Pharaonic\Slugify\Normalization\UnicodeNormalizer;
 use Pharaonic\Slugify\Policies\EmojiPolicy;
 use Pharaonic\Slugify\Policies\SymbolPolicy;
 use Pharaonic\Slugify\Rules\RuleSet;
-use Pharaonic\Slugify\Support\CamelCase;
 use Pharaonic\Slugify\Transliteration\LocaleAwareTransliterator;
 use Stringable;
 

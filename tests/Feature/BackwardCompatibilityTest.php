@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Slugify\Tests\Feature;
 
 use Pharaonic\Slugify\Exceptions\InvalidArgumentException;
@@ -54,7 +56,7 @@ final class BackwardCompatibilityTest extends TestCase
 
     public function testLegacyMixedValues(): void
     {
-        $stringable = new class implements Stringable {
+        $stringable = new class () implements Stringable {
             public function __toString(): string
             {
                 return 'Hello World';

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * English words for symbols, used only by SymbolPolicy::words().
  *

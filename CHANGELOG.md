@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## 8.0.5 - Unreleased
+
+### Fixed
+
+- Large rule sets are applied again. All rules were compiled into one regular expression, and past PCRE's size limit (about 3,500 short rules) PHP emitted a warning and no rule was applied. The rules are now split into several patterns that still run as a single pass, longest match first.
+- With PCRE2 10.45 or later, the Ukrainian override capitalized whole letter groups in mixed-case words (`Щастя` → `SHCHastia` instead of `Shchastia`), because a caseless `\p{Lu}` matches every cased letter there. Lowercased slugs were not affected; the transliterator's own output and slugs built with `lowercase(false)` were.
+
+### Changed
+
+- The internal `Support\CamelCase` and `Support\Locale` helpers moved to `Normalization\CamelCase` and `Localization\Locale`. They stay `@internal` and are not part of the public API.
+- `Facades\Slugify` is a supported alias of `Slugify` instead of deprecated.
+- `Slugify::get()`, `slug()` and `RuleSet::merge()` declare their `mixed` and `self|array` parameter types natively, and every file declares strict types.
+- Tests run on Pest, code is formatted with Pint, and PHPStan analyses `src/` at level max.
+- CI runs validation, style, static analysis, tests, the security audit and an archive check in order, behind one quality gate.
+- The documentation's upgrade guide is the last page and covers patch releases, the `8.0.0` to `8.0.1` output changes and moving between PHP lines.
+
 ## 8.0.4 - 2026-10-07
 
 ### Added
@@ -18,6 +34,12 @@ All notable changes to this project will be documented in this file.
 
 - Digits from the scripts added in Unicode 15 to 17 (Kawi, Nag Mundari, Garay, Sunuwar, Gurung Khema, Kirat Rai, Ol Onal, Tolong Siki, Myanmar Pa-O and Eastern Pwo Karen, and outlined digits) are converted to ASCII digits.
 - Unicode normalization no longer skips Tulu-Tigalari, Gurung Khema and Kirat Rai text when PHP's PCRE library uses older Unicode data than ext-intl.
+
+## 8.0.2 - 2026-10-06
+
+### Changed
+
+- Documentation only: removed a Hebrew transliteration example.
 
 ## 8.0.1 - 2026-10-06
 

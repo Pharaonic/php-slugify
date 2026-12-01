@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Slugify\Normalization;
 
 use Normalizer;
@@ -82,7 +84,7 @@ final class NumberNormalizer
     private static function compatibility(string $character): string
     {
         if (!array_key_exists($character, self::$compatibility)) {
-            $decomposed = (string) Normalizer::normalize($character, Normalizer::FORM_KC);
+            $decomposed = UnicodeNormalizer::form($character, Normalizer::FORM_KC);
 
             // "²" => "2", "⑴" => "(1)", "⒈" => "1."; but "½" => "1⁄2" is not a plain number.
             self::$compatibility[$character] = preg_match('/^\(?([0-9]+)[.)]?$/', $decomposed, $match) === 1
