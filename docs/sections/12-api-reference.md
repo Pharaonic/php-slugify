@@ -10,7 +10,7 @@
 | `addRule(string $search, string $replace)` | Add or override a package-wide rule. | `void` |
 | `addRules(array $rules)` | Add or override several package-wide rules. | `void` |
 | `rule(string $key, string $value)` | 2.x alias of `addRule()`. | `void` |
-| `removeRule(string $search)` | Remove a package-wide rule, including a default. | `void` |
+| `removeRule(string $search)` | Remove a package-wide rule, including a default. Removing a rule that does not exist does nothing. | `void` |
 | `rules()` | The current package-wide rules. | `RuleSet` |
 | `resetRules()` | Restore the package default rules. | `void` |
 | `useTransliterator(?Transliterator $transliterator)` | Replace the package-wide transliterator; `null` restores the default. | `void` |
@@ -92,4 +92,5 @@ An immutable, ordered rule collection, returned by `Slugify::rules()`.
 | `Contracts\Transliterator::transliterate(string $value, ?string $language = null): string` | Transliteration contract. |
 | `Transliteration\LocaleAwareTransliterator` | Default transliterator: curated locale overrides, then a wrapped generic transliterator. |
 | `Transliteration\PortableAsciiTransliterator` | Generic transliterator (voku/portable-ascii). |
-| `Exceptions\InvalidArgumentException` | Thrown for invalid separators, a `maxLength` below 1, empty rule, symbol or emoji search strings, and unsupported value types. |
+| `Facades\Slugify` | 2.x import path; a supported alias of `Slugify`. |
+| `Exceptions\InvalidArgumentException` | Thrown for invalid separators, a `maxLength` below 1, empty rule, symbol or emoji search strings, a single rule search string too large to compile, and unsupported value types. |

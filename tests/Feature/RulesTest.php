@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Slugify\Tests\Feature;
 
 use Pharaonic\Slugify\Exceptions\InvalidArgumentException;
@@ -156,5 +158,19 @@ final class RulesTest extends TestCase
         Slugify::addRules(['1' => 'one']);
 
         $this->assertSame('one-two', Slugify::make('1 two'));
+    }
+
+    public function testLargePackageWideRuleSetsAreApplied(): void
+    {
+        $rules = [];
+
+        for ($i = 0; $i < 20000; $i++) {
+            $rules['term' . $i] = 'glossary ' . $i;
+        }
+
+        Slugify::addRules($rules);
+
+        $this->assertSame('see-glossary-19999-and-glossary-3', Slugify::make('See term19999 and TERM3'));
+        $this->assertSame('see-glossary-19999', Slugify::make('See term19999', '-', true));
     }
 }

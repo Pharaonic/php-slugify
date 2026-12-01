@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Vietnamese. Generic result is correct, including "Đ" => "d"
  * (unlike Serbian "dj"). Pharaonic override: no.

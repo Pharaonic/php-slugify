@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Slugify\Tests\Unit;
 
-use Pharaonic\Slugify\Support\CamelCase;
+use Pharaonic\Slugify\Normalization\CamelCase;
 use PHPUnit\Framework\TestCase;
 
 final class CamelCaseTest extends TestCase

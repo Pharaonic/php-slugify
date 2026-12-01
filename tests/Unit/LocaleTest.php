@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Slugify\Tests\Unit;
 
-use Pharaonic\Slugify\Support\Locale;
+use Pharaonic\Slugify\Localization\Locale;
 use PHPUnit\Framework\TestCase;
 
 final class LocaleTest extends TestCase

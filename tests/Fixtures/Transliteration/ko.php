@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Korean. Generic gives Revised Romanization. Pharaonic override: no.
  */
