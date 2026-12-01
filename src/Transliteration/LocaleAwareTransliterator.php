@@ -84,9 +84,11 @@ final class LocaleAwareTransliterator implements Transliterator
         // A word starts after anything but a letter, a mark or an apostrophe.
         $initialBranch = $initial === [] ? '' : '(?<![\pL\pM\'’ʼ])(?<initial>' . $alternatives($initial) . ')|';
 
-        // "previous" / "next" are set when an upper-case letter touches the match.
-        return '/(?:(?<=\p{Lu})(?<previous>)|)(?:' . $initialBranch . '(?<other>' . $alternatives($map) . '))'
-            . '(?:(?=\p{Lu})(?<next>)|)/iu';
+        // "previous" / "next" are set when an upper-case letter touches the match. The pattern is
+        // caseless, and from PCRE2 10.45 a caseless \p{Lu} matches every cased letter, so the
+        // upper-case checks switch caseless matching off.
+        return '/(?:(?-i:(?<=\p{Lu}))(?<previous>)|)(?:' . $initialBranch . '(?<other>' . $alternatives($map) . '))'
+            . '(?:(?-i:(?=\p{Lu}))(?<next>)|)/iu';
     }
 
     /**

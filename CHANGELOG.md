@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 
 - Large rule sets are applied again. All rules were compiled into one regular expression, and past PCRE's size limit (about 3,500 short rules) PHP emitted a warning and no rule was applied. The rules are now split into several patterns that still run as a single pass, longest match first.
+- With PCRE2 10.45 or later, the Ukrainian override capitalized whole letter groups in mixed-case words (`Щастя` → `SHCHastia` instead of `Shchastia`), because a caseless `\p{Lu}` matches every cased letter there. Lowercased slugs were not affected; the transliterator's own output and slugs built with `lowercase(false)` were.
 
 ### Changed
 
