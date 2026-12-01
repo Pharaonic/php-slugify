@@ -51,7 +51,7 @@ final class Slugger implements Stringable
         private readonly string $value,
         ?SlugOptions $options = null,
         ?RuleSet $rules = null,
-        ?Transliterator $transliterator = null
+        ?Transliterator $transliterator = null,
     ) {
         $this->options = $options !== null ? clone $options : new SlugOptions();
         $this->rules = $rules ?? new RuleSet();
@@ -264,7 +264,7 @@ final class Slugger implements Stringable
             Stage::Final => SeparatorNormalizer::join(
                 $value === '' ? [] : explode(' ', $value),
                 $options->separator,
-                $options->maxLength
+                $options->maxLength,
             ),
         };
     }
