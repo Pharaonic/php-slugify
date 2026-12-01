@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Burmese. No single standard romanization exists; the generic result is
  * deterministic. Pharaonic override: no.
