@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## 8.6.0 - Unreleased
+
+The `8.6.x` line targets PHP 8.6. Slug output is identical to `8.5.1`. See [UPGRADE.md](UPGRADE.md#between-8x-release-lines).
+
+### Changed
+
+- Requires PHP `>=8.6 <8.7`.
+- Tests run on Pest 5 with PHPUnit 13, formatting uses Pint 1.30.6 and static analysis PHPStan 2.2.15, the first releases that run on PHP 8.6 without deprecations.
+
 ## 8.5.1 - Unreleased
 
 ### Fixed

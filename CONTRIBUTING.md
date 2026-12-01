@@ -13,6 +13,7 @@ Each release line targets exactly one PHP version, and the branch name tells you
 8.3.x → PHP 8.3
 8.4.x → PHP 8.4
 8.5.x → PHP 8.5
+8.6.x → PHP 8.6
 ...
 ```
 
@@ -39,8 +40,8 @@ git remote add upstream https://github.com/Pharaonic/php-slugify.git
 Check out the branch that matches the PHP version you are targeting. For a bug fix, use the oldest line that has the bug:
 
 ```bash
-git checkout 8.5.x
-git pull upstream 8.5.x
+git checkout 8.6.x
+git pull upstream 8.6.x
 ```
 
 ## Create a working branch

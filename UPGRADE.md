@@ -1,8 +1,8 @@
 # Upgrade Guide
 
-## Patch releases on 8.5.x
+## Patch releases on 8.6.x
 
-Patch releases change slug output only to fix a bug, and `CHANGELOG.md` lists every such change. No patch release on `8.5.x` needs upgrade steps.
+Patch releases change slug output only to fix a bug, and `CHANGELOG.md` lists every such change. No patch release on `8.6.x` needs upgrade steps.
 
 ## Between 8.x release lines
 
@@ -12,6 +12,7 @@ To upgrade, install the line that matches your PHP version. Composer picks it fo
 
 | Line    | PHP |
 |---------|-----|
+| `8.6.x` | 8.6 |
 | `8.5.x` | 8.5 |
 | `8.4.x` | 8.4 |
 | `8.3.x` | 8.3 |
