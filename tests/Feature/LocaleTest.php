@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Slugify\Tests\Feature;
 
 use Pharaonic\Slugify\Slugify;
@@ -25,7 +27,7 @@ final class LocaleTest extends TestCase
         $this->assertSame('de', Slugify::of('x')->ascii('de')->options()->language);
         $this->assertSame(
             Slugify::of('Äpfel')->locale('de')->ascii()->toString(),
-            Slugify::of('Äpfel')->ascii('de')->toString()
+            Slugify::of('Äpfel')->ascii('de')->toString(),
         );
     }
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Polish. Generic result is correct. Pharaonic override: no.
  */
