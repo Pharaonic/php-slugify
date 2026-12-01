@@ -12,6 +12,4 @@ use Pharaonic\Slugify\Slugify as BaseSlugify;
  * A supported alias of \Pharaonic\Slugify\Slugify on every release line;
  * new code should import that class directly.
  */
-final class Slugify extends BaseSlugify
-{
-}
+final class Slugify extends BaseSlugify {}

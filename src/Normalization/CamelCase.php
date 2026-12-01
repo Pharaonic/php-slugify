@@ -28,7 +28,7 @@ final class CamelCase
                 '/(?<=[\p{Lu}\p{Nd}])(?=\p{Lu}\p{Ll})/u',
             ],
             ' ',
-            $value
+            $value,
         );
 
         return $result ?? $value;
