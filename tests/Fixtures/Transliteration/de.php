@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * German. Generic: "ä" => "a" ("apfel"). portable-ascii's own "de" map gives
  * "ae"/"oe"/"ue", so passing the locale is enough. Pharaonic override: no.

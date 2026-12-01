@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Slugify;
 
 use Pharaonic\Slugify\Exceptions\InvalidArgumentException;
@@ -45,7 +47,7 @@ final class SlugOptions
         public ?int $maxLength = null,
         ?SymbolPolicy $symbols = null,
         ?EmojiPolicy $emoji = null,
-        public bool $normalizeNumbers = true
+        public bool $normalizeNumbers = true,
     ) {
         $this->symbols = $symbols ?? SymbolPolicy::remove();
         $this->emoji = $emoji ?? EmojiPolicy::remove();

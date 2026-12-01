@@ -1,6 +1,8 @@
 <?php
 
-namespace Pharaonic\Slugify\Support;
+declare(strict_types=1);
+
+namespace Pharaonic\Slugify\Normalization;
 
 /**
  * @internal
@@ -26,7 +28,7 @@ final class CamelCase
                 '/(?<=[\p{Lu}\p{Nd}])(?=\p{Lu}\p{Ll})/u',
             ],
             ' ',
-            $value
+            $value,
         );
 
         return $result ?? $value;

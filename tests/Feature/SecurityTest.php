@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Slugify\Tests\Feature;
 
 use Pharaonic\Slugify\Slugify;
@@ -58,7 +60,7 @@ final class SecurityTest extends TestCase
      */
     public static function rawInputProvider(): array
     {
-        return array_map(static fn (array $case): array => [$case[0]], self::inputProvider());
+        return array_map(static fn(array $case): array => [$case[0]], self::inputProvider());
     }
 
     #[DataProvider('rawInputProvider')]
