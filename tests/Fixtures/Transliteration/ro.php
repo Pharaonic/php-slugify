@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Romanian, comma-below letters and the legacy cedilla forms.
  * Generic result is correct. Pharaonic override: no.

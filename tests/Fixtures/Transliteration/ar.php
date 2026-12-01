@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Arabic. Unvocalized script: any romanization is lossy. The generic result
  * is deterministic and readable. Pharaonic override: no.
