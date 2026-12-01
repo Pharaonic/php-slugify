@@ -40,6 +40,37 @@ final class RuleSetTest extends TestCase
         $this->assertSame('street', $rules->apply("STRA\u{1E9E}E", true));
     }
 
+    public function testRuleSetsBeyondOnePcrePatternStillApplyEveryRule(): void
+    {
+        $map = [];
+
+        for ($i = 0; $i < 20000; $i++) {
+            $map['word' . $i] = 'w' . $i;
+        }
+
+        $rules = new RuleSet($map + ['target' => 'hit']);
+
+        $this->assertSame('a hit w19999 w0 b', $rules->apply('a target word19999 word0 b'));
+        $this->assertSame('hit w7', $rules->apply('TARGET WORD7', true));
+    }
+
+    public function testSplitPatternsKeepSinglePassLongestMatchSemantics(): void
+    {
+        // strtr() replaces in one pass, preferring the longest key: the same contract as apply().
+        $map = [];
+
+        for ($i = 0; $i < 6000; $i++) {
+            $map['k' . $i] = '<' . $i . '>';
+            $map['k' . $i . 'x'] = '[' . $i . ']';
+        }
+
+        $map['<1>'] = 'never re-processed';
+        $rules = new RuleSet($map);
+        $value = 'k1 k1x k12x k5999 k5999x zz k12 k123x';
+
+        $this->assertSame(strtr($value, $map), $rules->apply($value));
+    }
+
     public function testImmutability(): void
     {
         $rules = new RuleSet(['a' => 'b']);
