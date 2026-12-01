@@ -1,71 +1,82 @@
 {
-    "name": "pharaonic/php-slugify",
-    "description": "Fast, framework-agnostic slug generation for PHP with Unicode, transliteration, custom separators, and configurable replacement rules.",
-    "keywords": [
-        "php",
-        "slug",
-        "slugify",
-        "sluggable",
-        "unicode",
-        "transliteration",
-        "url"
-    ],
-    "type": "library",
-    "license": "MIT",
-    "authors": [
-        {
-            "name": "Moamen Eltouny (Raggi)",
-            "email": "raggigroup@gmail.com"
-        }
-    ],
-    "homepage": "https://github.com/Pharaonic/php-slugify",
-    "support": {
-        "issues": "https://github.com/Pharaonic/php-slugify/issues",
-        "source": "https://github.com/Pharaonic/php-slugify",
-        "security": "https://github.com/Pharaonic/php-slugify/security/policy"
+  "name": "pharaonic/php-slugify",
+  "description": "Fast, framework-agnostic slug generation for PHP with Unicode, transliteration, custom separators, and configurable replacement rules.",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Moamen Eltouny (Raggi)",
+      "email": "raggigroup@gmail.com"
+    }
+  ],
+  "keywords": [
+    "php",
+    "slug",
+    "slugify",
+    "sluggable",
+    "unicode",
+    "transliteration",
+    "url"
+  ],
+  "homepage": "https://pharaonic.dev/packages/php/slugify",
+  "support": {
+    "docs": "https://pharaonic.dev/packages/php/slugify",
+    "issues": "https://github.com/Pharaonic/php-slugify/issues",
+    "source": "https://github.com/Pharaonic/php-slugify",
+    "security": "https://github.com/Pharaonic/php-slugify/security/policy"
+  },
+  "require": {
+    "php": ">=8.6 <8.7",
+    "ext-mbstring": "*",
+    "symfony/polyfill-intl-normalizer": "^1.26",
+    "voku/portable-ascii": "^2.0.2"
+  },
+  "require-dev": {
+    "laravel/pint": "^1.30.6",
+    "pestphp/pest": "^5.3.4",
+    "phpstan/phpstan": "^2.2.15",
+    "phpunit/phpunit": "^13.4.5"
+  },
+  "suggest": {
+    "ext-intl": "Faster Unicode normalization than the bundled symfony/polyfill-intl-normalizer."
+  },
+  "autoload": {
+    "psr-4": {
+      "Pharaonic\\Slugify\\": "src/"
     },
-    "require": {
-        "php": ">=8.5 <8.6",
-        "ext-mbstring": "*",
-        "symfony/polyfill-intl-normalizer": "^1.26",
-        "voku/portable-ascii": "^2.0.2"
+    "files": [
+      "src/helpers.php"
+    ]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Pharaonic\\Slugify\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "@php vendor/bin/pest",
+    "analyse": "@php vendor/bin/phpstan analyse --memory-limit=1G",
+    "format": "@php vendor/bin/pint",
+    "format:check": "@php vendor/bin/pint --test",
+    "security": "@composer audit",
+    "benchmark": "@php benchmarks/run.php",
+    "check": [
+      "@composer validate --strict",
+      "@format:check",
+      "@analyse",
+      "@test",
+      "@security"
+    ]
+  },
+  "config": {
+    "allow-plugins": {
+      "pestphp/pest-plugin": true
     },
-    "require-dev": {
-        "phpstan/phpstan": "^2.0",
-        "phpunit/phpunit": "^12.0 || ^13.0",
-        "squizlabs/php_codesniffer": "^3.13 || ^4.0"
+    "audit": {
+      "abandoned": "report"
     },
-    "suggest": {
-        "ext-intl": "Faster Unicode normalization than the bundled symfony/polyfill-intl-normalizer."
-    },
-    "config": {
-        "sort-packages": true
-    },
-    "autoload": {
-        "psr-4": {
-            "Pharaonic\\Slugify\\": "src/"
-        },
-        "files": [
-            "src/helpers.php"
-        ]
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "Pharaonic\\Slugify\\Tests\\": "tests/"
-        }
-    },
-    "scripts": {
-        "test": "phpunit",
-        "analyse": "phpstan analyse",
-        "lint": "phpcs",
-        "format": "phpcbf",
-        "benchmark": "@php benchmarks/run.php",
-        "check": [
-            "@lint",
-            "@analyse",
-            "@test"
-        ]
-    },
-    "minimum-stability": "stable",
-    "prefer-stable": true
+    "sort-packages": true
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
 }

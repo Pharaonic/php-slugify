@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Slugify\Normalization;
 
-use Pharaonic\Slugify\Support\Locale;
+use Pharaonic\Slugify\Localization\Locale;
 
 /**
  * Locale-aware lowercasing.

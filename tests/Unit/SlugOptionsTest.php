@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Slugify\Tests\Unit;
 
 use Pharaonic\Slugify\Exceptions\InvalidArgumentException;

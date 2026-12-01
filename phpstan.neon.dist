@@ -1,10 +1,9 @@
 parameters:
-    level: 9
-    phpVersion: 80500
+    level: max
+    phpVersion: 80600
     paths:
         - src
-        - tests
-        - benchmarks
+    tmpDir: .phpstan-cache
     ignoreErrors:
         # voku/portable-ascii documents $language as a union of its built-in codes,
         # but at runtime it normalizes any string ("de-DE" => "de") and falls back

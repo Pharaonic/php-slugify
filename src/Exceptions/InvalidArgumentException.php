@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Slugify\Exceptions;
 
 final class InvalidArgumentException extends \InvalidArgumentException
@@ -8,7 +10,7 @@ final class InvalidArgumentException extends \InvalidArgumentException
     {
         return new self(sprintf(
             'The slug separator [%s] is invalid: it must not contain letters, numbers, marks or whitespace.',
-            $separator
+            $separator,
         ));
     }
 
@@ -20,6 +22,11 @@ final class InvalidArgumentException extends \InvalidArgumentException
     public static function emptyRule(): self
     {
         return new self('A slug rule must have a non-empty search string.');
+    }
+
+    public static function ruleTooLarge(int $bytes): self
+    {
+        return new self(sprintf('A slug rule search string of %d bytes is too large to compile.', $bytes));
     }
 
     public static function unsupportedValue(mixed $value): self
