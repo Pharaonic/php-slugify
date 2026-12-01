@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Japanese. Kana are romanized correctly. Kanji are read as Chinese
  * ("東京" => "dong-jing"): fixing that needs a dictionary, not a rule.

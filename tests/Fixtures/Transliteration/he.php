@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Hebrew. Points (niqqud) are removed in every mode, so vocalized and
  * unvocalized text give the same slug. Generic consonantal output is lossy but

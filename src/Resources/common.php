@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Cross-language canonical replacements, applied in every mode.
  *
