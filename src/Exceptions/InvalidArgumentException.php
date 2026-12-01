@@ -22,6 +22,11 @@ final class InvalidArgumentException extends \InvalidArgumentException
         return new self('A slug rule must have a non-empty search string.');
     }
 
+    public static function ruleTooLarge(int $bytes): self
+    {
+        return new self(sprintf('A slug rule search string of %d bytes is too large to compile.', $bytes));
+    }
+
     /**
      * @param mixed $value
      */
