@@ -10,7 +10,7 @@ final class InvalidArgumentException extends \InvalidArgumentException
     {
         return new self(sprintf(
             'The slug separator [%s] is invalid: it must not contain letters, numbers, marks or whitespace.',
-            $separator
+            $separator,
         ));
     }
 

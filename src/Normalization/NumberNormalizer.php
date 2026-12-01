@@ -46,8 +46,8 @@ final class NumberNormalizer
 
         $value = (string) preg_replace_callback(
             '/(?![0-9])\p{Nd}/u',
-            static fn (array $match): string => self::digit($match[0]),
-            $value
+            static fn(array $match): string => self::digit($match[0]),
+            $value,
         );
 
         return (string) preg_replace_callback('/([0-9]?)(\p{No}+)/u', static function (array $match): string {

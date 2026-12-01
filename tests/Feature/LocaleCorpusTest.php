@@ -87,7 +87,7 @@ final class LocaleCorpusTest extends TestCase
                         ->transliterator(new PortableAsciiTransliterator())
                         ->toString();
                 }, 'expected_ascii'),
-                "The generic transliterator passes the [$locale] corpus: the ASCII override is not needed."
+                "The generic transliterator passes the [$locale] corpus: the ASCII override is not needed.",
             );
         }
 
@@ -96,7 +96,7 @@ final class LocaleCorpusTest extends TestCase
                 $this->someSampleFails($corpus[$locale], function (string $input): string {
                     return Slugify::make($input);
                 }, 'expected_unicode'),
-                "Generic lowercasing passes the [$locale] corpus: the lowercase override is not needed."
+                "Generic lowercasing passes the [$locale] corpus: the lowercase override is not needed.",
             );
         }
     }
@@ -110,7 +110,7 @@ final class LocaleCorpusTest extends TestCase
             array_map(static function (string $locale): array {
                 return [$locale];
             }, array_combine(array_keys(self::corpus()), array_keys(self::corpus())) ?: []),
-            self::overrideProvider()
+            self::overrideProvider(),
         );
     }
 
