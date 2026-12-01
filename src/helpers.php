@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Pharaonic\Slugify\Slugify;
 
 if (!function_exists('slug')) {

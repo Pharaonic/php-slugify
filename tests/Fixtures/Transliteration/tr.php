@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Turkish. Generic ASCII is correct. Pharaonic override: lowercasing only,
  * because dotless "I" lowercases to "ı" ("IŞIK" => "ışık", not "işik").
