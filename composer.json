@@ -29,7 +29,7 @@
     "php": ">=8.6 <8.7",
     "ext-mbstring": "*",
     "symfony/polyfill-intl-normalizer": "^1.26",
-    "voku/portable-ascii": "^2.0.2"
+    "voku/portable-ascii": "^2.0.2 || ^3.0.0"
   },
   "require-dev": {
     "laravel/pint": "^1.30.6",
